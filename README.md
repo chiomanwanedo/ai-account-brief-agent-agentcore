@@ -124,4 +124,4 @@ Everything was pay-per-use and deleted afterwards: the AgentCore harness and run
 
 ## Note
 
-The agent, prompts, checker, web page and setup come from Cloudboosta's AI-Native Cloud programme, so this repo shares my tests, findings, screenshots and the agent's output (company names redacted) rather than the code itself. Details that could identify Company A (an award, its source page, product names) are also removed. All AWS resources were deleted afterwards and confirmed by name.
+The agent, prompts, checker, web page and setup come from Cloudboosta's AI-Native Cloud programme, so this repo shares my tests, findings, screenshots and the agent's output (company names redacted) rather than the code itself. Company names, domains and distinguishing details such as an award and its source page are redacted. All AWS resources were deleted afterwards and confirmed by name.
