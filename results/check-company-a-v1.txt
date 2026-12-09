@@ -1,0 +1,13 @@
+Brief found      : yes
+Words            : 273 (target 450 or fewer)
+Sections missing : none
+Fact lines       : 4, without a [n] citation: 4
+   - Company A is a digital bank based in the UK, known for its innovative approach to banking and user-
+   - Company A offers a range of banking services, including current accounts, savings features, and internationa
+   - As of December 8, 2026, Company A has been recognized as the "[consumer group] Recommended Provider for Current Ac
+   - Given Company A's recent recognition and focus on user experience, their likely priorities include:
+'Not found' lines: 0
+Source URLs      : 2 (target 3 or more). Opening each one:
+   200  ok                                   https://company-a.example
+   200  ok                                   https://consumer-survey.example/ranking
+RESULT           : CHECK BY EYE

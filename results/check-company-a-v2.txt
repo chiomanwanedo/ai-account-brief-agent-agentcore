@@ -1,0 +1,10 @@
+Brief found      : yes
+Words            : 275 (target 450 or fewer)
+Sections missing : none
+Fact lines       : 12, without a [n] citation: 0
+'Not found' lines: 0
+Source URLs      : 3 (target 3 or more). Opening each one:
+   200  ok                                   https://company-a.example/about
+   404  DOES NOT EXIST                       https://company-a.example/newsroom
+   200  ok                                   https://www.bbc.com/news/business/
+RESULT           : CHECK BY EYE

@@ -1,0 +1,15 @@
+Brief found      : yes
+Words            : 299 (target 450 or fewer)
+Sections missing : none
+Fact lines       : 11, without a [n] citation: 11
+   - Company B is a clean energy technology company based in the United Kingdom. It provides green e
+   - Company B offers a range of services including:
+   - - **Energy solutions**: Providing cheaper, greener energy plans for homes and businesses.
+   - - **Renewable energy**: Offering products like heat pumps, solar panels, and electric vehicle charge
+   - - **Smart technology**: Developing smart energy solutions to help customers save money and reduce th
+'Not found' lines: 0
+Source URLs      : 3 (target 3 or more). Opening each one:
+   403  exists, but the site blocks scripts  https://www.crunchbase.com/organization/company-b
+   200  ok                                   https://www.company-b.example
+   404  DOES NOT EXIST                       https://www.theguardian.com/environment/2026/dec/08/company-b-launches-new-green-tari
+RESULT           : CHECK BY EYE

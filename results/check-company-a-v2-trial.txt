@@ -1,0 +1,11 @@
+Brief found      : yes
+Words            : 339 (target 450 or fewer)
+Sections missing : none
+Fact lines       : 12, without a [n] citation: 0
+'Not found' lines: 0
+Source URLs      : 4 (target 3 or more). Opening each one:
+   202  ok                                   https://html.duckduckgo.com/html/?q=Company+A+news+customer+deposits
+   202  ok                                   https://html.duckduckgo.com/html/?q=Company+A+news+investment+feature
+   202  ok                                   https://html.duckduckgo.com/html/?q=Company+A+news+partnership
+   200  ok                                   https://company-a.example/about/
+RESULT           : PASS
