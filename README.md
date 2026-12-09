@@ -1,6 +1,6 @@
 # AI Account Brief Agent on Bedrock AgentCore: Testing Whether "Sourced" Means True
 
-A research agent that reads public web pages about a company and writes a one-page brief for a salesperson, with every fact linked to a source. Built for Brightlane, a fictional sales team, on an **Amazon Bedrock AgentCore harness** with **Amazon Nova Lite** and the **AgentCore Browser** tool, in eu-west-2 (London).
+A research agent that reads public web pages about a company and writes a one-page brief for a salesperson, with every fact linked to a source. Built for Brightlane, a fictional sales team, on an **Amazon Bedrock AgentCore harness** with **Amazon Nova Lite** (`amazon.nova-lite-v1:0`) and the **AgentCore Browser** tool, in eu-west-2 (London).
 
 The agent produced briefs that looked well researched, and a web page that labelled them **"ALL SOURCED"**. I checked every source by hand, in the runtime logs and with a link checker. **Several "news" items were invented, some cited pages that return 404, and a checker gave PASS to a brief backed by search-results pages.**
 
@@ -12,7 +12,7 @@ The agent produced briefs that looked well researched, and a web page that label
 Browser ──► CloudFront (private S3) ──► page ("Brightlane: Know the account before you dial")
    │
    └─ company name + passcode ──► API Gateway ──► Lambda ──► AgentCore harness
-                                                                 ├─ model: Amazon Nova Lite (temperature 0.2)
+                                                                 ├─ model: amazon.nova-lite-v1:0 (temperature 0.2, max 4096 tokens)
                                                                  ├─ tool: AgentCore Browser
                                                                  └─ limits: 20 iterations, 10-minute timeout
 ```
@@ -55,7 +55,7 @@ The briefs are in [`briefs/`](briefs/) and the checker output is in [`results/`]
 
 **8. Browser sessions were left open.** After failed runs, and after a successful one, sessions stayed in **READY** state, which is billed until they time out. I stopped four by hand.
 
-**9. Nova Lite often failed at tool calls.** Three of five v2 attempts on Company A failed with `Model produced invalid sequence as part of ToolUse`, always at the step after opening the browser. I compared the deployed harness with my local settings (model, prompt, version) to rule out a setup error. They matched, so the failures came from the model.
+**9. `amazon.nova-lite-v1:0` often failed at tool calls.** With temperature 0.2, three of five v2 attempts on Company A failed with `Model produced invalid sequence as part of ToolUse`, always at the step after opening the browser. I compared the deployed harness with my local settings (model, prompt, version) to rule out a setup error. They matched, so the failures came from the model. These results are for this model and settings only; other models were not tested.
 
 **10. On a made-up company it didn't invent facts, but it didn't follow the rules either.** Every section said "Not found in public sources", which is better than v1 would have done. But the prompt said *"If you cannot confirm the company exists, say so and stop. Do not write a brief."* It wrote one anyway, and listed Google, Bing and Yahoo as sources, which the prompt forbids and which it never opened.
 
@@ -115,7 +115,7 @@ The briefs are in [`briefs/`](briefs/) and the checker output is in [`results/`]
 - **Always close the browser session** when a run ends, whether it succeeded or failed
 - **Retry automatically** on the model's invalid tool-call error, and compare a stronger model's success rate
 - **Make the harness's built-in tools explicit,** so the configuration shows everything the agent can do
-- **Narrow the model permission:** the generated role allows any foundation model, not just Nova Lite
+- **Narrow the model permission:** the generated role allows any foundation model, not just `amazon.nova-lite-v1:0`
 - **Keep a person in the loop** before anyone uses a brief in a real conversation
 
 ## Cost
